@@ -3,6 +3,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import { errorHandler } from "./middlewares/errorHandler";
 import { authRouter } from "./routes/auth.routes";
+import { eventRouter } from "./routes/event.routes";
 import { AppError } from "./utils/AppError";
 
 export const app = express();
@@ -21,6 +22,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/events", eventRouter);
 
 app.use((_req, _res, next) => {
   next(new AppError("Route not found", 404));
